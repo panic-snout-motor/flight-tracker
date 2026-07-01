@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.wrangler/
+
+# Secrets — NEVER commit these
+.env
+.dev.vars
+credentials.json
+_old_skeleton/
+
+# Misc
+.DS_Store
+*.log

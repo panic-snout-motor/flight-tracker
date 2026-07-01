@@ -1,0 +1,55 @@
+.flight-progress {
+  margin: 12px 0;
+}
+
+.fp-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.fp-end {
+  letter-spacing: 0.04em;
+}
+
+.fp-dest {
+  text-align: right;
+}
+
+.fp-track {
+  position: relative;
+  height: 8px;
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.fp-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius);
+  transition: width 0.4s ease;
+  min-width: 2px;
+}
+
+.fp-text {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.fp-eta {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-fill {
+    transition: none;
+  }
+}

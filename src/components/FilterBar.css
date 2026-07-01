@@ -1,0 +1,122 @@
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 16px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-group-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Segmented status buttons */
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.segment {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+}
+
+.segment:hover {
+  color: var(--ink);
+}
+
+.segment.active {
+  color: #04101f;
+  background: var(--accent);
+}
+
+/* Range slider */
+.filter-range {
+  width: 220px;
+  max-width: 100%;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.filter-range::-webkit-slider-runnable-track {
+  height: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.filter-range::-moz-range-track {
+  height: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.filter-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  background: var(--accent);
+  border: 2px solid var(--accent-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.filter-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  border: 2px solid var(--accent-strong);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Checkbox */
+.filter-checkbox {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.filter-group-inline .filter-label {
+  cursor: pointer;
+}
+
+/* Keyboard focus */
+.filter-bar :focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}

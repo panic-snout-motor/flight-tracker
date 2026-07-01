@@ -1,0 +1,135 @@
+.flight-list {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.flight-list-count {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.flight-list-empty {
+  margin: 8px 4px 12px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Screen-reader-only caption */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.flight-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.flight-list-table thead th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 2px solid var(--line);
+  padding: 0;
+  white-space: nowrap;
+}
+
+.flight-list-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+
+.flight-list-sort:hover {
+  color: var(--accent-strong);
+}
+
+.flight-list-arrow {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.flight-list th[aria-sort="ascending"] .flight-list-sort,
+.flight-list th[aria-sort="descending"] .flight-list-sort {
+  color: var(--ink);
+}
+
+.flight-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.flight-row td,
+.flight-row th {
+  padding: 12px;
+  text-align: left;
+  color: var(--ink);
+  font-weight: normal;
+  vertical-align: middle;
+}
+
+.flight-list-select {
+  background: transparent;
+  border: 0;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.flight-row:hover {
+  background: var(--panel-2);
+}
+
+.flight-row.selected {
+  background: var(--panel-2);
+  box-shadow: inset 3px 0 0 0 var(--accent);
+}
+
+.flight-row.selected .flight-list-select {
+  color: var(--accent-strong);
+}
+
+/* Clicking anywhere in the row cell area still needs a big target: the
+   select button spans the callsign cell; other cells are informational. */
+.flight-list-sort:focus-visible,
+.flight-list-select:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight-list *,
+  .flight-list *::before,
+  .flight-list *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

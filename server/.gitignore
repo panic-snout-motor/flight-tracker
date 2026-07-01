@@ -1,0 +1,9 @@
+# Local flight-history database
+history.db
+*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,10 @@
+.otw-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.otw-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

@@ -1,0 +1,31 @@
+.airport-weather {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.airport-weather .aw-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.airport-weather .aw-temp {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.airport-weather .aw-line {
+  color: inherit;
+}
+
+.airport-weather .aw-line + .aw-line {
+  margin-top: 2px;
+}

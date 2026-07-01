@@ -1,0 +1,60 @@
+.squawk-info {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin: 8px 0;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.squawk-info-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.squawk-info-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent-strong);
+}
+
+.squawk-info-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.squawk-info-desc {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Special (reserved) codes get a warm accent. */
+.squawk-info.special {
+  border-color: var(--accent);
+}
+
+.squawk-info.special .squawk-info-label {
+  color: var(--accent-strong);
+}
+
+/* Emergency codes (7500/7600/7700) get a red-tinted alert treatment. */
+.squawk-info.alert {
+  border-color: #e5484d;
+  background: rgba(229, 72, 77, 0.12);
+}
+
+.squawk-info.alert .squawk-info-code,
+.squawk-info.alert .squawk-info-label {
+  color: #ff6369;
+}
+
+.squawk-info.alert .squawk-info-desc {
+  color: var(--ink);
+}

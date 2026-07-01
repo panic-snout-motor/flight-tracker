@@ -1,0 +1,21 @@
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.theme-picker .theme-icon { font-size: 18px; }
+.theme-picker select {
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-picker select:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}

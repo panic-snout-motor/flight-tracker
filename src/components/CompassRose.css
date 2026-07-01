@@ -1,0 +1,58 @@
+.compass-rose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.compass-rose-svg {
+  display: block;
+}
+
+.compass-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.cardinal {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.cardinal-n {
+  fill: var(--accent-strong);
+}
+
+.compass-needle {
+  transform-origin: 60px 60px;
+  transition: transform 0.5s ease;
+}
+
+.needle {
+  fill: var(--accent);
+}
+
+.needle-hub {
+  fill: var(--accent);
+}
+
+.compass-label {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compass-needle {
+    transition: none;
+  }
+}

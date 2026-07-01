@@ -1,0 +1,22 @@
+.aircraft-photo {
+  margin: 0.75rem 0;
+}
+
+.aircraft-photo img {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.photo-credit {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.photo-credit a {
+  color: inherit;
+}

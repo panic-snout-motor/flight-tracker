@@ -1,0 +1,230 @@
+/* HUD workspace — free-floating panels overlaid on the map.
+   Uses theme vars: --bg --panel --panel-2 --ink --muted --accent
+                    --accent-strong --line --radius */
+
+.hud-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none; /* map underneath stays interactive */
+  overflow: hidden;
+  font: inherit;
+  color: var(--ink);
+}
+
+/* ---- Toolbar ---------------------------------------------------------- */
+.hud-toolbar {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  pointer-events: auto;
+  z-index: 1000;
+}
+
+.hud-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+}
+.hud-btn:hover {
+  background: var(--panel-2);
+  border-color: var(--accent);
+}
+.hud-btn:active {
+  transform: translateY(1px);
+}
+.hud-btn.is-active {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+}
+.hud-btn:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+/* ---- Widgets menu ----------------------------------------------------- */
+.hud-menu-wrap {
+  position: relative;
+}
+.hud-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  min-width: 200px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 6px;
+  background: color-mix(in srgb, var(--panel) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.hud-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+.hud-menu-item:hover {
+  background: var(--panel-2);
+}
+.hud-menu-item input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.hud-menu-item:focus-within {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+.hud-menu-empty {
+  padding: 8px 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---- Panel ------------------------------------------------------------ */
+.hud-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  color: var(--ink);
+}
+.hud-panel:focus-within {
+  border-color: var(--accent);
+}
+
+.hud-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 6px 0 12px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel-2) 70%, transparent);
+  touch-action: none;
+  user-select: none;
+}
+.hud-panel.is-collapsed .hud-panel-bar {
+  border-bottom: none;
+}
+.hud-panel-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hud-panel-actions {
+  display: flex;
+  gap: 2px;
+  flex: none;
+}
+
+.hud-icon-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.hud-icon-btn:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+.hud-icon-btn:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+
+.hud-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+.hud-panel-body::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.hud-panel-body::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+}
+
+/* ---- Resize handle ---------------------------------------------------- */
+.hud-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0 45%,
+    var(--muted) 45% 55%,
+    transparent 55% 70%,
+    var(--muted) 70% 80%,
+    transparent 80%
+  );
+  opacity: 0.55;
+}
+.hud-resize:hover {
+  opacity: 1;
+}
+.hud-panel.is-locked .hud-panel-bar {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-btn,
+  .hud-icon-btn {
+    transition: none;
+  }
+  .hud-panel {
+    backdrop-filter: none;
+  }
+}

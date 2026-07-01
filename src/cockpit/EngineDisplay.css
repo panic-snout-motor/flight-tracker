@@ -1,0 +1,234 @@
+/* Glass-cockpit Engine/Warning Display (EWD) styling. */
+
+.ewd-panel {
+  --ewd-bg: #05070a;
+  --ewd-green: #12e29a;
+  --ewd-amber: #ffb020;
+  --ewd-red: #ff5555;
+  --ewd-white: #e8f0f5;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--ewd-bg);
+  color: var(--ewd-white);
+  font-family: "SF Mono", "Menlo", "Consolas", ui-monospace, monospace;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 1px solid rgba(18, 226, 154, 0.18);
+  /* Screen glow */
+  box-shadow:
+    inset 0 0 60px rgba(18, 226, 154, 0.06),
+    0 0 24px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.ewd-panel *,
+.ewd-panel *::before,
+.ewd-panel *::after {
+  box-sizing: border-box;
+}
+
+/* Standby state */
+.ewd-standby {
+  align-items: center;
+  justify-content: center;
+}
+.ewd-standby-text {
+  color: var(--ewd-amber);
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 12px rgba(255, 176, 32, 0.5);
+  text-align: center;
+}
+
+/* Header */
+.ewd-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 1px solid rgba(18, 226, 154, 0.15);
+  padding-bottom: 0.5rem;
+}
+.ewd-title {
+  color: var(--ewd-green);
+  letter-spacing: 0.2em;
+  font-size: 0.95rem;
+  text-shadow: 0 0 10px rgba(18, 226, 154, 0.4);
+}
+.ewd-callsign {
+  color: var(--ewd-white);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+.ewd-phase-chip {
+  margin-left: auto;
+  color: var(--ewd-amber);
+  border: 1px solid rgba(255, 176, 32, 0.5);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* N1 gauges row */
+.ewd-gauges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.ewd-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 90px;
+  max-width: 150px;
+}
+.ewd-gauge-svg {
+  width: 100%;
+  height: auto;
+  max-width: 120px;
+  filter: drop-shadow(0 0 6px rgba(18, 226, 154, 0.25));
+}
+.ewd-gauge-track {
+  fill: none;
+  stroke: rgba(232, 240, 245, 0.14);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ewd-gauge-band-amber {
+  fill: none;
+  stroke: rgba(255, 176, 32, 0.55);
+  stroke-width: 7;
+  stroke-linecap: butt;
+}
+.ewd-gauge-fill {
+  fill: none;
+  stroke: var(--ewd-green);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: d 0.4s ease;
+}
+.ewd-gauge-needle {
+  stroke: var(--ewd-green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 0 4px rgba(18, 226, 154, 0.6));
+}
+.ewd-gauge-hub {
+  fill: var(--ewd-white);
+}
+.ewd-gauge-readout {
+  margin-top: -0.4rem;
+  font-size: 1.25rem;
+  color: var(--ewd-green);
+  text-shadow: 0 0 8px rgba(18, 226, 154, 0.4);
+  line-height: 1;
+}
+.ewd-gauge-unit {
+  font-size: 0.7rem;
+  margin-left: 1px;
+}
+.ewd-gauge-caption {
+  margin-top: 0.2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: rgba(232, 240, 245, 0.7);
+}
+
+/* EGT bars */
+.ewd-egt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.ewd-egt-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+}
+.ewd-egt-tag {
+  flex: 0 0 92px;
+  color: rgba(232, 240, 245, 0.75);
+  letter-spacing: 0.04em;
+}
+.ewd-egt-track {
+  flex: 1 1 auto;
+  height: 10px;
+  background: rgba(232, 240, 245, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ewd-egt-fill {
+  height: 100%;
+  background: var(--ewd-green);
+  border-radius: 5px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px rgba(18, 226, 154, 0.4);
+}
+.ewd-egt-value {
+  flex: 0 0 48px;
+  text-align: right;
+  color: var(--ewd-green);
+}
+
+/* Memo area */
+.ewd-memo {
+  margin-top: auto;
+  background: #000;
+  border: 1px solid rgba(18, 226, 154, 0.2);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  color: var(--ewd-green);
+  text-shadow: 0 0 6px rgba(18, 226, 154, 0.3);
+}
+.ewd-memo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto 1fr);
+  gap: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+}
+.ewd-memo-key {
+  color: rgba(18, 226, 154, 0.7);
+  letter-spacing: 0.05em;
+}
+.ewd-memo-val {
+  color: var(--ewd-green);
+  text-align: right;
+}
+.ewd-memo-val em {
+  font-style: normal;
+  font-size: 0.65rem;
+  color: rgba(232, 240, 245, 0.6);
+}
+.ewd-memo-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ewd-amber);
+  letter-spacing: 0.02em;
+  text-shadow: none;
+}
+
+@media (max-width: 380px) {
+  .ewd-memo-grid {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ewd-gauge-fill,
+  .ewd-gauge-needle,
+  .ewd-egt-fill {
+    transition: none;
+  }
+}

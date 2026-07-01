@@ -1,0 +1,8 @@
+name = "flight-tracker"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "dist"
+
+# OpenSky credentials are NOT stored here. Set them as encrypted secrets:
+#   npx wrangler pages secret put OPENSKY_CLIENT_ID
+#   npx wrangler pages secret put OPENSKY_CLIENT_SECRET
+# For local dev they are read from .dev.vars (git-ignored).

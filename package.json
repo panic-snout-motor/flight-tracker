@@ -1,0 +1,26 @@
+{
+  "name": "flight-tracker",
+  "version": "2.0.0",
+  "description": "Calm, accessible live flight tracker pulling from multiple public aviation APIs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev -- npm run dev",
+    "deploy": "vite build && wrangler pages deploy dist"
+  },
+  "dependencies": {
+    "cesium": "^1.142.0",
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "wrangler": "^3.90.0"
+  }
+}

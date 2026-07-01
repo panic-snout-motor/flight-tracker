@@ -1,0 +1,210 @@
+/* SteamGauges — classic light-aircraft "six-pack" of analog instruments.
+   Round dials recessed into a brushed-metal panel. */
+
+.sg-panel {
+  --sg-bezel: #16181c;
+  --sg-panel-a: #3a3d42;
+  --sg-panel-b: #2a2c30;
+  padding: 18px;
+  border-radius: 12px;
+  color: #e9edf2;
+  /* brushed-metal: fine vertical striations over a soft grey gradient */
+  background-color: var(--sg-panel-b);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 3px
+    ),
+    linear-gradient(180deg, var(--sg-panel-a), var(--sg-panel-b));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 40px rgba(0, 0, 0, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.4);
+  border: 1px solid #1c1e22;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.sg-panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.sg-panel-title {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #aeb4bd;
+  text-transform: uppercase;
+}
+
+.sg-panel-callsign {
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffb020;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #101215;
+  box-shadow: inset 0 0 0 1px rgba(255, 176, 32, 0.35);
+}
+
+.sg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  justify-items: center;
+}
+
+.sg-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 220px;
+}
+
+/* recessed metal ring the dial sits inside */
+.sg-cell-ring {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 6px;
+  background: radial-gradient(circle at 38% 32%, #4a4e55, #26282c 70%);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.7),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.06),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.sg-cell-label {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c3c9d1;
+  text-align: center;
+}
+
+.sg-dial {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.sg-off {
+  opacity: 0.72;
+}
+
+/* bezel rings drawn inside the SVG */
+.sg-bezel-outer {
+  fill: #202327;
+  stroke: #05060700;
+}
+.sg-bezel-inner {
+  fill: #101215;
+  stroke: #050607;
+  stroke-width: 1;
+}
+
+/* dial typography */
+.sg-num {
+  font: 700 13px "Segoe UI", system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.sg-pitch-num {
+  font: 600 8px "Segoe UI", system-ui, sans-serif;
+  text-anchor: middle;
+}
+.sg-face-label {
+  font: 700 9px "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+}
+.sg-face-sub {
+  font: 600 8px "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-anchor: middle;
+}
+.sg-kollsman {
+  font: 700 9px "Courier New", monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.sg-tc-lr {
+  font: 700 11px "Segoe UI", system-ui, sans-serif;
+  text-anchor: middle;
+}
+.sg-tc-note {
+  font: 600 6px "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+}
+
+/* digital readout window at the bottom of each dial */
+.sg-readout-box {
+  fill: #05070a;
+  stroke: #2b2f36;
+  stroke-width: 1;
+}
+.sg-readout {
+  font: 700 12px "Courier New", ui-monospace, monospace;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  letter-spacing: 0.04em;
+}
+
+/* airspeed coloured arcs */
+.sg-arc-green {
+  stroke: #33c651;
+  stroke-width: 4;
+}
+.sg-arc-yellow {
+  stroke: #f2c14e;
+  stroke-width: 4;
+}
+
+/* inclinometer tube */
+.sg-tube {
+  fill: #05070a;
+  stroke: #2b2f36;
+  stroke-width: 1;
+}
+
+/* smooth needle motion — SVG transforms carry a transition */
+.sg-dial g[transform],
+.sg-dial polygon,
+.sg-dial line,
+.sg-dial circle {
+  transition: transform 0.4s ease-out;
+}
+
+/* responsive: 3 -> 2 -> 1 columns */
+@media (max-width: 720px) {
+  .sg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 440px) {
+  .sg-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-dial g[transform],
+  .sg-dial polygon,
+  .sg-dial line,
+  .sg-dial circle {
+    transition: none;
+  }
+}

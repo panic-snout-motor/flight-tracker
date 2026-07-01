@@ -1,0 +1,141 @@
+/* PFD — glass-cockpit Primary Flight Display styling.
+   Container fills its parent; SVG keeps aspect ratio; screen glow + bezel. */
+
+.pfd {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+  border-radius: 18px;
+  background: #020406;
+  padding: 8px;
+  box-sizing: border-box;
+  /* outer bezel shadow */
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px #0a0e12,
+    inset 0 0 3px 2px rgba(0, 0, 0, 0.9);
+}
+
+.pfd__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #05070a;
+  /* inner screen glow / bezel inner shadow */
+  box-shadow:
+    inset 0 0 18px 4px rgba(0, 0, 0, 0.9),
+    0 0 22px rgba(24, 120, 200, 0.18);
+}
+
+.pfd__svg--stby {
+  filter: brightness(0.55) saturate(0.6);
+}
+
+/* ---- Typography (monospace bold glass markings) ---- */
+.pfd text {
+  font-family: "SFMono-Regular", "DejaVu Sans Mono", "Consolas", ui-monospace,
+    monospace;
+  font-weight: 700;
+  fill: #e8f0f5;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pfd__ladder-num {
+  font-size: 9px;
+  fill: #e8f0f5;
+}
+
+.pfd__tape-num {
+  font-size: 11px;
+  fill: #e8f0f5;
+}
+
+.pfd__tape-label {
+  font-size: 9px;
+  fill: #9fb2bf;
+  letter-spacing: 0.5px;
+}
+
+.pfd__readout {
+  font-size: 17px;
+  fill: #12e29a;
+}
+
+.pfd__vs-num {
+  font-size: 8px;
+  fill: #9fb2bf;
+}
+
+.pfd__vs-val {
+  font-size: 10px;
+}
+
+.pfd__hdg-num {
+  font-size: 11px;
+  fill: #e8f0f5;
+}
+
+.pfd__hdg-cur {
+  font-size: 14px;
+  fill: #12e29a;
+}
+
+.pfd__callsign {
+  font-size: 12px;
+  fill: #ff4fd8;
+  letter-spacing: 1px;
+}
+
+.pfd__ground {
+  font-size: 12px;
+  fill: #ffb020;
+  letter-spacing: 1px;
+}
+
+.pfd__stby-main {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 40px;
+  fill: #ffb020;
+  letter-spacing: 4px;
+  opacity: 0.85;
+}
+
+.pfd__stby-sub {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 18px;
+  fill: #9fb2bf;
+  letter-spacing: 3px;
+  opacity: 0.7;
+}
+
+/* Live-value glow */
+.pfd__readout,
+.pfd__hdg-cur {
+  filter: drop-shadow(0 0 2px rgba(18, 226, 154, 0.55));
+}
+
+/* Subtle transition on the moving groups (disabled for reduced motion) */
+.pfd__ladder line,
+.pfd__ref {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pfd__svg {
+    transition: box-shadow 0.3s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfd,
+  .pfd__svg,
+  .pfd * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

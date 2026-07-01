@@ -1,0 +1,106 @@
+/* Glass cockpit instrument strip */
+.instrument-tape {
+  --it-climb: #35d07f;
+  --it-descent: #f0a020;
+  --it-level: var(--muted);
+
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+.instrument-tape.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+}
+
+.it-placeholder {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.it-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.it-gauges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.it-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.it-gauge-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.it-gauge-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+}
+
+.it-value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-strong);
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.it-unit {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+/* Vertical speed trend colouring */
+.it-vs.climb .it-value,
+.it-vs.climb .it-vs-arrow {
+  color: var(--it-climb);
+}
+
+.it-vs.descent .it-value,
+.it-vs.descent .it-vs-arrow {
+  color: var(--it-descent);
+}
+
+.it-vs.level .it-value,
+.it-vs.level .it-vs-arrow {
+  color: var(--it-level);
+}
+
+.it-vs-arrow {
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instrument-tape,
+  .it-value {
+    transition: none;
+    animation: none;
+  }
+}
